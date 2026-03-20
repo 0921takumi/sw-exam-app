@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/public/icon-192.svg">
+<meta name="theme-color" content="#4f6ef7">
+<title>社会福祉士 合格ナビ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f6fa;
+  --bg-white: #ffffff;
+  --bg-dark: #1a1d2e;
+  --text: #2d3142;
+  --text-dim: #7a7f93;
+  --text-light: #b0b5c3;
+  --primary: #4f6ef7;
+  --primary-light: #e8edff;
+  --primary-dark: #3a54c4;
+  --accent: #ff6b6b;
+  --accent-light: #ffe0e0;
+  --green: #2ecc71;
+  --green-light: #d5f5e3;
+  --yellow: #f1c40f;
+  --yellow-light: #fef9e7;
+  --orange: #e67e22;
+  --purple: #9b59b6;
+  --purple-light: #f3e5f5;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  --font: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nav-height: 72px;
+  --header-height: 56px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== APP SHELL ===== */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header */
+.app-header {
+  height: var(--header-height);
+  background: var(--bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 50;
+}
+.app-header h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-header .logo-icon {
+  width: 28px; height: 28px;
+  background: var(--primary);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; font-weight: 800;
+}
+
+/* Content area */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--nav-height) + 20px);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  background: var(--bg-white);
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+  z-index: 100;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: all 0.2s;
+  border: none; background: none;
+  font-family: var(--font);
+}
+.nav-item .nav-icon { font-size: 22px; line-height: 1; }
+.nav-item .nav-label { font-size: 10px; font-weight: 600; color: var(--text-dim); }
+.nav-item.active .nav-label { color: var(--primary); }
+.nav-item.active .nav-icon { transform: scale(1.15); }
+.nav-item.active { background: var(--primary-light); }
+
+/* Screens */
+.screen { display: none; padding: 20px 16px; }
+.screen.active { display: block; }
+
+/* ===== DASHBOARD ===== */
+.countdown-card {
+  background: linear-gradient(135deg, #4f6ef7, #6c5ce7);
+  border-radius: var(--radius);
+  padding: 24px;
+  color: #fff;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.countdown-card::after {
+  content: ''; position: absolute; top: -50px; right: -50px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.countdown-label { font-size: 12px; opacity: 0.85; font-weight: 500; margin-bottom: 4px; }
+.countdown-exam { font-size: 14px; font-weight: 600; margin-bottom: 12px; opacity: 0.9; }
+.countdown-numbers {
+  display: flex; gap: 12px; margin-bottom: 12px;
+}
+.countdown-unit { text-align: center; }
+.countdown-val {
+  font-size: 32px; font-weight: 900; line-height: 1;
+  display: block;
+}
+.countdown-unit-label { font-size: 10px; opacity: 0.75; }
+.countdown-message { font-size: 13px; opacity: 0.9; margin-top: 8px; }
+
+/* Stats row */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-sm);
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-icon { font-size: 22px; margin-bottom: 6px; }
+.stat-val { font-size: 22px; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 10px; color: var(--text-dim); font-weight: 500; }
+
+/* Today's plan */
+.section-title {
+  font-size: 16px; font-weight: 700; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.today-card {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.today-subject {
+  font-size: 14px; font-weight: 600; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.today-task {
+  font-size: 13px; color: var(--text-dim);
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f5;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+.today-task:last-child { border-bottom: none; }
+.task-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #ddd; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: transparent;
+  transition: all 0.2s;
+}
+.today-task.done .task-check {
+  background: var(--green); border-color: var(--green); color: #fff;
+}
+.today-task.done { color: var(--text-light); text-decoration: line-through; }
+
+/* ===== SUBJECTS ===== */
+.subject-card {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.subject-card:active { transform: scale(0.98); }
+.subject-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.subject-info { flex: 1; min-width: 0; }
+.subject-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.subject-group { font-size: 11px; color: var(--text-dim); }
+.subject-progress-bar {
+  height: 4px; background: #eee; border-radius: 2px;
+  margin-top: 6px; overflow: hidden;
+}
+.subject-progress-fill {
+  height: 100%; border-radius: 2px;
+  background: var(--primary);
+  transition: width 0.5s ease;
+}
+.subject-pct {
+  font-size: 13px; font-weight: 700; color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Subject group header */
+.group-header {
+  font-size: 12px; font-weight: 700; color: var(--text-dim);
+  padding: 12px 4px 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+}
+.group-badge {
+  background: var(--primary-light); color: var(--primary);
+  padding: 2px 8px; border-radius: 4px; font-size: 10px;
+}
+
+/* ===== STUDY SCREEN ===== */
+.study-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.study-back {
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1px solid #eee; background: var(--bg-white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px;
+}
+.study-title { font-size: 18px; font-weight: 700; }
+.study-card {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.study-card h3 {
+  font-size: 15px; font-weight: 700; margin-bottom: 10px;
+  color: var(--primary);
+  display: flex; align-items: center; gap: 8px;
+}
+.study-card p { font-size: 14px; line-height: 1.8; color: #444; }
+.key-point {
+  background: var(--yellow-light);
+  border-left: 3px solid var(--yellow);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.key-point strong { color: var(--orange); }
+
+/* Quiz in study */
+.quiz-box {
+  background: var(--bg-white);
+  border: 2px solid var(--primary-light);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.quiz-label {
+  font-size: 11px; font-weight: 700; color: var(--primary);
+  margin-bottom: 8px; letter-spacing: 0.05em;
+}
+.quiz-q {
+  font-size: 14px; font-weight: 600; margin-bottom: 14px; line-height: 1.6;
+}
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font);
+  text-align: left;
+  line-height: 1.5;
+}
+.quiz-opt-btn:active { transform: scale(0.98); }
+.quiz-opt-btn .opt-num {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--bg-white); border: 1.5px solid #ddd;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text-dim);
+  flex-shrink: 0;
+}
+.quiz-opt-btn.correct {
+  background: var(--green-light); border-color: var(--green);
+}
+.quiz-opt-btn.correct .opt-num {
+  background: var(--green); border-color: var(--green); color: #fff;
+}
+.quiz-opt-btn.wrong {
+  background: var(--accent-light); border-color: var(--accent);
+}
+.quiz-opt-btn.wrong .opt-num {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.quiz-explain {
+  display: none;
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.quiz-explain.show { display: block; }
+
+/* ===== AI CHAT ===== */
+.chat-fab {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 16px);
+  right: 16px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #6c5ce7);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(79,110,247,0.4);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.chat-fab:active { transform: scale(0.9); }
+.chat-fab.hidden { display: none; }
+
+.chat-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 300;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.chat-overlay.show { display: block; opacity: 1; }
+
+.chat-panel {
+  position: fixed;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  height: 85vh;
+  background: var(--bg-white);
+  border-radius: 20px 20px 0 0;
+  z-index: 301;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chat-panel.show { display: flex; }
+
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.chat-header-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.chat-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: none; background: var(--bg);
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.chat-msg {
+  max-width: 85%; padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px; line-height: 1.6;
+  word-break: break-word;
+}
+.chat-msg.bot {
+  background: var(--bg);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.user {
+  background: var(--primary);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.chat-msg.typing {
+  background: var(--bg);
+  align-self: flex-start;
+  color: var(--text-dim);
+}
+
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid #eee;
+  display: flex; gap: 10px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.chat-input {
+  flex: 1; padding: 10px 16px;
+  border: 1.5px solid #eee;
+  border-radius: 24px;
+  font-size: 14px;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--primary); }
+.chat-send {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--primary); border: none;
+  color: #fff; font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.chat-send:disabled { opacity: 0.4; }
+
+/* Quick action chips */
+.chat-chips {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  padding: 0 16px 10px;
+}
+.chat-chip {
+  padding: 6px 12px;
+  background: var(--primary-light);
+  border: none;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: var(--font);
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== PLANNER SCREEN ===== */
+.planner-week {
+  display: flex; gap: 6px; margin-bottom: 16px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.planner-day {
+  flex-shrink: 0;
+  width: 48px;
+  padding: 10px 0;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-white);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.planner-day.today { border-color: var(--primary); background: var(--primary-light); }
+.planner-day.done { background: var(--green-light); }
+.planner-day .day-label { font-size: 10px; color: var(--text-dim); font-weight: 600; }
+.planner-day .day-num { font-size: 16px; font-weight: 700; }
+.planner-day .day-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  margin: 3px auto 0; background: transparent;
+}
+.planner-day.done .day-dot { background: var(--green); }
+
+/* Recommended study */
+.rec-card {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+  display: flex; gap: 14px; align-items: center;
+}
+.rec-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.rec-info { flex: 1; }
+.rec-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.rec-desc { font-size: 12px; color: var(--text-dim); }
+.rec-time {
+  font-size: 11px; font-weight: 700; color: var(--primary);
+  background: var(--primary-light);
+  padding: 4px 10px; border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* ===== UTILITIES ===== */
+.pill {
+  display: inline-flex; padding: 3px 10px;
+  border-radius: 12px; font-size: 11px; font-weight: 600;
+}
+.pill-blue { background: var(--primary-light); color: var(--primary); }
+.pill-green { background: var(--green-light); color: var(--green); }
+.pill-orange { background: #ffecd2; color: var(--orange); }
+.pill-purple { background: var(--purple-light); color: var(--purple); }
+
+.empty-state {
+  text-align: center; padding: 40px 20px; color: var(--text-dim);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; }
+
+@media (min-width: 481px) {
+  .app { box-shadow: var(--shadow-lg); border-radius: 20px; margin-top: 10px; height: calc(100vh - 20px); }
+}
+/* ===== CELEBRATION ===== */
+.celebrate-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 500; pointer-events: none;
+  display: none;
+}
+.celebrate-overlay.show { display: block; }
+.celebrate-msg {
+  position: absolute; top: 35%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center;
+  animation: celebPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+.celebrate-emoji { font-size: 64px; display: block; margin-bottom: 8px; }
+.celebrate-text {
+  font-size: 20px; font-weight: 900; color: var(--primary);
+  text-shadow: 0 2px 12px rgba(79,110,247,0.3);
+  background: var(--bg-white);
+  padding: 12px 28px; border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+@keyframes celebPop {
+  0% { transform: translate(-50%,-50%) scale(0); opacity: 0; }
+  100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute; width: 10px; height: 10px; border-radius: 2px;
+  animation: confettiFall 1.5s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(80vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== BADGES ===== */
+.badges-scroll {
+  display: flex; gap: 10px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 0 8px; margin-bottom: 16px;
+}
+.badge {
+  flex-shrink: 0; width: 72px; text-align: center;
+  padding: 10px 4px; border-radius: var(--radius-sm);
+  background: var(--bg-white); box-shadow: var(--shadow);
+  transition: all 0.3s;
+}
+.badge.locked { opacity: 0.35; filter: grayscale(1); }
+.badge.unlocked { animation: badgeUnlock 0.5s ease; }
+.badge .badge-icon { font-size: 28px; display: block; margin-bottom: 4px; }
+.badge .badge-name { font-size: 9px; font-weight: 700; color: var(--text-dim); line-height: 1.2; }
+.badge.unlocked .badge-name { color: var(--primary); }
+@keyframes badgeUnlock {
+  0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); }
+}
+
+/* ===== MOTIVATIONAL MESSAGE ===== */
+.motiv-card {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef, #fdfcfb);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  position: relative; overflow: hidden;
+}
+.motiv-card .motiv-text {
+  font-size: 14px; font-weight: 600; color: #5a3d6a;
+  line-height: 1.6;
+}
+.motiv-card .motiv-sub {
+  font-size: 11px; color: #8a6d9a; margin-top: 4px;
+}
+
+/* ===== STREAK FLAME ===== */
+.streak-fire { display: inline-block; animation: flicker 1s ease-in-out infinite alternate; }
+@keyframes flicker {
+  0% { transform: scale(1); } 100% { transform: scale(1.15) rotate(3deg); }
+}
+
+/* ===== PROGRESS RING ===== */
+.progress-ring-wrap { text-align: center; margin: 16px 0; }
+.progress-ring { transform: rotate(-90deg); }
+
+/* ===== ONBOARDING ===== */
+.onboarding {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-white); z-index: 1000;
+  display: flex; flex-direction: column;
+  max-width: 480px; margin: 0 auto;
+}
+.onboarding.hidden { display: none; }
+.ob-content {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 32px 24px;
+  overflow-y: auto;
+}
+.ob-step { display: none; animation: obFadeIn 0.4s ease; }
+.ob-step.active { display: block; }
+@keyframes obFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ob-emoji { font-size: 56px; text-align: center; margin-bottom: 16px; }
+.ob-title {
+  font-size: 22px; font-weight: 900; text-align: center;
+  margin-bottom: 8px; color: var(--text);
+}
+.ob-desc {
+  font-size: 14px; color: var(--text-dim); text-align: center;
+  margin-bottom: 28px; line-height: 1.7;
+}
+.ob-input {
+  width: 100%; padding: 14px 18px;
+  border: 2px solid #eee; border-radius: 14px;
+  font-size: 18px; font-weight: 600;
+  text-align: center;
+  font-family: var(--font);
+  outline: none; transition: border-color 0.2s;
+  margin-bottom: 20px;
+}
+.ob-input:focus { border-color: var(--primary); }
+.ob-input::placeholder { font-weight: 400; color: #ccc; }
+.ob-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.ob-opt {
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font);
+  text-align: left;
+  display: flex; align-items: center; gap: 10px;
+}
+.ob-opt:active { transform: scale(0.97); }
+.ob-opt.selected { border-color: var(--primary); background: var(--primary-light); }
+.ob-opt .ob-opt-emoji { font-size: 20px; }
+.ob-btn {
+  width: 100%; padding: 16px;
+  background: var(--primary);
+  color: #fff; border: none;
+  border-radius: 14px;
+  font-size: 16px; font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+.ob-btn:disabled { opacity: 0.35; }
+.ob-btn:active:not(:disabled) { transform: scale(0.97); }
+.ob-progress {
+  display: flex; gap: 6px; justify-content: center;
+  padding: 20px; flex-shrink: 0;
+}
+.ob-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ddd; transition: all 0.3s;
+}
+.ob-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+.ob-dot.done { background: var(--green); }
+
+.ob-welcome-name {
+  font-size: 28px; font-weight: 900;
+  background: linear-gradient(135deg, var(--primary), #9b59b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="onboarding" id="onboarding">
+  <div class="ob-content">
+    <!-- Step 1: Welcome + Name -->
+    <div class="ob-step active" id="obStep1">
+      <div class="ob-emoji">📚✨</div>
+      <div class="ob-title">社会福祉士 合格ナビへようこそ！</div>
+      <div class="ob-desc">一緒に合格を目指そう！<br>まずはあなたの名前を教えてね😊</div>
+      <input class="ob-input" id="obName" placeholder="ニックネーム" maxlength="20" oninput="document.getElementById('obBtn1').disabled = !this.value.trim()">
+      <button class="ob-btn" id="obBtn1" disabled onclick="obNext(2)">次へ →</button>
+    </div>
+
+    <!-- Step 2: Understanding level -->
+    <div class="ob-step" id="obStep2">
+      <div class="ob-emoji">🧠</div>
+      <div class="ob-title" id="obStep2Title">社会福祉士の勉強、どのくらい進んでる？</div>
+      <div class="ob-desc">正直に選んでOK！レベルに合わせて最適なプランを作るよ💪</div>
+      <div class="ob-options" id="obLevel">
+        <div class="ob-opt" onclick="selectOpt(this, 'obLevel')" data-val="zero">
+          <span class="ob-opt-emoji">🌱</span>
+          <span>まだ全然始めてない！</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obLevel')" data-val="beginner">
+          <span class="ob-opt-emoji">📖</span>
+          <span>テキストは買った / 少し読んだ</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obLevel')" data-val="intermediate">
+          <span class="ob-opt-emoji">✏️</span>
+          <span>過去問をちょっと解いたことある</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obLevel')" data-val="advanced">
+          <span class="ob-opt-emoji">🔥</span>
+          <span>結構勉強してる！仕上げ段階</span>
+        </div>
+      </div>
+      <button class="ob-btn" id="obBtn2" disabled onclick="obNext(3)">次へ →</button>
+    </div>
+
+    <!-- Step 3: Motivation -->
+    <div class="ob-step" id="obStep3">
+      <div class="ob-emoji">💪</div>
+      <div class="ob-title" id="obStep3Title">どうして社会福祉士を目指すの？</div>
+      <div class="ob-desc">目標があると勉強が続くよ！一番近いものを選んでね✨</div>
+      <div class="ob-options" id="obMotiv">
+        <div class="ob-opt" onclick="selectOpt(this, 'obMotiv')" data-val="career">
+          <span class="ob-opt-emoji">💼</span>
+          <span>仕事・キャリアアップに必要</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obMotiv')" data-val="help">
+          <span class="ob-opt-emoji">🤝</span>
+          <span>人の役に立ちたい</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obMotiv')" data-val="challenge">
+          <span class="ob-opt-emoji">🎯</span>
+          <span>自分へのチャレンジ！</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obMotiv')" data-val="other">
+          <span class="ob-opt-emoji">🌈</span>
+          <span>なんとなく / 誰かに勧められた</span>
+        </div>
+      </div>
+      <button class="ob-btn" id="obBtn3" disabled onclick="obNext(4)">次へ →</button>
+    </div>
+
+    <!-- Step 4: Study style -->
+    <div class="ob-step" id="obStep4">
+      <div class="ob-emoji">⏰</div>
+      <div class="ob-title" id="obStep4Title">1日どのくらい勉強できそう？</div>
+      <div class="ob-desc">無理なく続けられるペースでOK！あとから変更もできるよ😊</div>
+      <div class="ob-options" id="obTime">
+        <div class="ob-opt" onclick="selectOpt(this, 'obTime')" data-val="15">
+          <span class="ob-opt-emoji">☕</span>
+          <span>15分くらい（通勤中とか）</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obTime')" data-val="30">
+          <span class="ob-opt-emoji">📱</span>
+          <span>30分くらい（スキマ時間で）</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obTime')" data-val="60">
+          <span class="ob-opt-emoji">📝</span>
+          <span>1時間くらい（しっかり時間とって）</span>
+        </div>
+        <div class="ob-opt" onclick="selectOpt(this, 'obTime')" data-val="90">
+          <span class="ob-opt-emoji">🔥</span>
+          <span>1時間以上（ガッツリやる！）</span>
+        </div>
+      </div>
+      <button class="ob-btn" id="obBtn4" disabled onclick="obComplete()">はじめる！🚀</button>
+    </div>
+
+    <!-- Step 5: Welcome complete -->
+    <div class="ob-step" id="obStep5">
+      <div class="ob-emoji">🎉</div>
+      <div class="ob-welcome-name" id="obWelcomeName"></div>
+      <div class="ob-title">準備完了！</div>
+      <div class="ob-desc" id="obWelcomeMsg"></div>
+      <button class="ob-btn" onclick="finishOnboarding()" style="background:linear-gradient(135deg,#4f6ef7,#9b59b6)">合格ナビをスタート！✨</button>
+    </div>
+  </div>
+  <div class="ob-progress">
+    <div class="ob-dot active" id="obDot1"></div>
+    <div class="ob-dot" id="obDot2"></div>
+    <div class="ob-dot" id="obDot3"></div>
+    <div class="ob-dot" id="obDot4"></div>
+    <div class="ob-dot" id="obDot5"></div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <!-- Header -->
+  <header class="app-header">
+    <h1><span class="logo-icon">福</span> 社会福祉士 合格ナビ</h1>
+  </header>
+
+  <!-- Content -->
+  <div class="app-content" id="appContent">
+
+    <!-- ====== DASHBOARD ====== -->
+    <div class="screen active" id="screenDashboard">
+      <!-- Daily Motivational Message -->
+      <div class="motiv-card" id="motivCard"></div>
+
+      <!-- Countdown -->
+      <div class="countdown-card">
+        <div class="countdown-label">📅 第39回 社会福祉士国家試験</div>
+        <div class="countdown-exam">2027年2月上旬（予定）</div>
+        <div class="countdown-numbers" id="countdown"></div>
+        <div class="countdown-message" id="countdownMsg"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon"><span class="streak-fire">🔥</span></div>
+          <div class="stat-val" id="statStreak">0</div>
+          <div class="stat-label">日連続</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-val" id="statQuiz">0</div>
+          <div class="stat-label">問正解</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-val" id="statProgress">0%</div>
+          <div class="stat-label">全体進捗</div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="section-title">🏆 実績バッジ</div>
+      <div class="badges-scroll" id="badgesArea"></div>
+
+      <!-- Today's study -->
+      <div class="section-title">📋 今日のスタディプラン</div>
+      <div class="today-card" id="todayPlan"></div>
+
+      <!-- Weak areas -->
+      <div class="section-title" style="margin-top:20px">⚠️ 要強化エリア</div>
+      <div id="weakAreas"></div>
+    </div>
+
+    <!-- ====== SUBJECTS ====== -->
+    <div class="screen" id="screenSubjects">
+      <div class="section-title">📚 全19科目</div>
+      <div id="subjectList"></div>
+    </div>
+
+    <!-- ====== STUDY (detail) ====== -->
+    <div class="screen" id="screenStudy">
+      <div id="studyContent"></div>
+    </div>
+
+    <!-- ====== PLANNER ====== -->
+    <div class="screen" id="screenPlanner">
+      <div class="section-title">📅 学習カレンダー</div>
+      <div class="planner-week" id="plannerWeek"></div>
+
+      <div class="section-title" style="margin-top:20px">🎯 今日のおすすめ</div>
+      <div id="recommendations"></div>
+
+      <div class="section-title" style="margin-top:20px">📈 逆算スケジュール</div>
+      <div id="reverseSchedule"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="screenDashboard">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">ホーム</span>
+    </button>
+    <button class="nav-item" data-screen="screenSubjects">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">科目</span>
+    </button>
+    <button class="nav-item" data-screen="screenPlanner">
+      <span class="nav-icon">📅</span>
+      <span class="nav-label">計画</span>
+    </button>
+    <button class="nav-item" data-screen="screenChat">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-label">AI講師</span>
+    </button>
+  </nav>
+
+  <!-- Chat FAB -->
+  <button class="chat-fab" id="chatFab" onclick="openChat()">💬</button>
+</div>
+
+<!-- Celebration Overlay -->
+<div class="celebrate-overlay" id="celebOverlay">
+  <div class="celebrate-msg" id="celebMsg"></div>
+</div>
+
+<!-- Chat Panel -->
+<div class="chat-overlay" id="chatOverlay" onclick="closeChat()"></div>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-title">🤖 AI合格コーチ</div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot" id="chatInitMsg">合格コーチだよ！📚✨ 一緒に頑張ろう！</div>
+  </div>
+  <div class="chat-chips">
+    <button class="chat-chip" onclick="sendChip('今日何を勉強すべき？')">📋 今日の勉強</button>
+    <button class="chat-chip" onclick="sendChip('ソーシャルワークの基本原理を教えて')">📖 基本原理</button>
+    <button class="chat-chip" onclick="sendChip('過去問を1問出して')">✏️ 過去問</button>
+    <button class="chat-chip" onclick="sendChip('暗記が苦手。コツは？')">🧠 暗記のコツ</button>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" placeholder="質問を入力..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" id="chatSend" onclick="sendChat()">→</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const EXAM_DATE = new Date('2027-02-07T10:00:00+09:00');
+
+const SUBJECT_GROUPS = [
+  { name: '科目群1（共通）', color: '#4f6ef7', bg: '#e8edff' },
+  { name: '科目群2（共通）', color: '#e67e22', bg: '#ffecd2' },
+  { name: '科目群3（共通）', color: '#2ecc71', bg: '#d5f5e3' },
+  { name: '科目群4（共通）', color: '#9b59b6', bg: '#f3e5f5' },
+  { name: '科目群5（共通）', color: '#e74c3c', bg: '#ffe0e0' },
+  { name: '科目群6（専門）', color: '#1abc9c', bg: '#d1f2eb' },
+];
+
+const SUBJECTS = [
+  // ===== 科目群1 =====
+  { id: 1, name: '医学概論', icon: '🏥', group: 0, questions: 7, progress: 0,
+    desc: '人体の構造・疾病・ICF・リハビリテーション・公衆衛生。知識問題が多く得点源にしやすい科目。',
+    keyPoints: [
+      'ICF（国際生活機能分類）：心身機能・活動・参加の3レベル＋環境因子・個人因子。覚え方→「心活参（しんかつさん）＋環個（かんこ）」',
+      'WHO健康の定義：身体的・精神的・社会的に完全に良好な状態（経済的は含まない）',
+      'ノーマライゼーション：バンク-ミケルセン（デンマーク）が提唱。障害者も普通の生活を',
+      'リハビリの4分野：医学的・職業的・社会的・教育的リハビリテーション。覚え方→「医職社教（いしょくしゃきょう）」',
+      'ICIDHからICFへ：「障害の否定的モデル」→「生活機能の肯定的モデル」に転換（2001年WHO採択）'
+    ],
+    quizzes: [
+      { q: 'ICFの3つの生活機能レベルの正しい組み合わせはどれか？', opts: ['心身機能・活動・参加', '身体・精神・社会', '予防・治療・回復', '個人・家族・地域'], ans: 0, explain: 'ICFは「心身機能・身体構造」「活動」「参加」の3レベル。さらに「環境因子」「個人因子」が背景因子として影響する。2001年WHO採択、ICIDHを発展させたモデル。' },
+      { q: 'WHOの健康の定義に含まれないものはどれか？', opts: ['身体的に良好', '経済的に良好', '精神的に良好', '社会的に良好'], ans: 1, explain: 'WHO憲章（1946年）の定義は「身体的・精神的・社会的に完全に良好な状態であり、単に疾病でないということではない」。経済的は含まれない。' },
+      { q: 'ノーマライゼーションの理念を最初に提唱したのは誰か？', opts: ['ヴォルフェンスベルガー', 'バンク-ミケルセン', 'イリイチ', 'ニィリエ'], ans: 1, explain: 'バンク-ミケルセン（デンマーク）が1950年代に提唱。ニィリエ（スウェーデン）が8つの原理として体系化。ヴォルフェンスベルガー（北米）がソーシャル・ロール・ヴァロリゼーションに発展。' }
+    ]
+  },
+  { id: 2, name: '心理学と心理的支援', icon: '🧠', group: 0, questions: 7, progress: 0,
+    desc: '発達心理学、ストレス・コーピング、心理検査、カウンセリング技法。用語の正確な理解が鍵。',
+    keyPoints: [
+      'マズローの欲求階層：生理→安全→所属と愛情→承認→自己実現。覚え方→「生安所承自（せいあんしょしょうじ）」',
+      'エリクソンの発達段階8段階：各段階に心理社会的危機あり。例）青年期＝アイデンティティ vs 役割の混乱',
+      'ストレスコーピング：問題焦点型（原因に対処）と情動焦点型（感情に対処）の2種類',
+      'ピアジェの認知発達4段階：感覚運動期→前操作期→具体的操作期→形式的操作期。覚え方→「感前具形（かんぜんぐけい）」',
+      '防衛機制（フロイト）：抑圧・投影・合理化・昇華・退行・反動形成など。無意識に自我を守る心の仕組み'
+    ],
+    quizzes: [
+      { q: 'マズローの欲求階層説で最上位に位置する欲求はどれか？', opts: ['安全の欲求', '承認の欲求', '自己実現の欲求', '所属の欲求'], ans: 2, explain: '下から生理的→安全→所属と愛情→承認→自己実現の5段階。低次が満たされると高次が出現。自己実現欲求は「あるべき自分になりたい」という欲求。' },
+      { q: 'エリクソンの発達理論で「青年期」の心理社会的危機はどれか？', opts: ['信頼 vs 不信', '勤勉性 vs 劣等感', 'アイデンティティ vs 役割の混乱', '生殖性 vs 停滞'], ans: 2, explain: '青年期（12-20歳頃）の課題は自己同一性（アイデンティティ）の確立。「自分は何者か」を問う時期。モラトリアム（猶予期間）はエリクソンの概念。' },
+      { q: 'ピアジェの認知発達段階で「前操作期」の特徴として正しいものはどれか？', opts: ['対象の永続性を獲得する', '自己中心性が見られる', '抽象的思考ができる', '保存の概念を理解する'], ans: 1, explain: '前操作期（2-7歳頃）は象徴的思考は可能だが、自己中心性（他者の視点が取れない）が特徴。「三つ山問題」で実証。保存の概念はまだ理解できない。' }
+    ]
+  },
+  { id: 3, name: '社会学と社会システム', icon: '🌐', group: 0, questions: 7, progress: 0,
+    desc: '社会学の基礎理論・社会構造・社会変動・家族・地域。用語が独特で苦手な人が多い。',
+    keyPoints: [
+      'デュルケーム：社会的事実・機械的連帯/有機的連帯・アノミー論・自殺論（4類型）',
+      'ウェーバー：理解社会学・官僚制・支配の3類型（合法的・伝統的・カリスマ的）',
+      'パーソンズ：AGIL図式（適応A・目標達成G・統合I・潜在性L）。覚え方→「あじる」',
+      'マートン：逸脱行動の5類型（同調・革新・儀礼主義・逃避主義・反抗）・顕在的機能/潜在的機能',
+      'ゲマインシャフト（共同社会）とゲゼルシャフト（利益社会）：テンニースの概念。血縁・地縁 vs 契約・利害'
+    ],
+    quizzes: [
+      { q: 'デュルケームの自殺論で示された自殺の類型に含まれないものはどれか？', opts: ['自己本位的自殺', '集団本位的自殺', 'アノミー的自殺', '合理的自殺'], ans: 3, explain: 'デュルケームの4類型は①自己本位的自殺 ②集団本位的自殺 ③アノミー的自殺 ④宿命的自殺。「合理的自殺」は含まれない。社会的統合と規制の度合いで分類。' },
+      { q: 'ウェーバーが示した支配の3類型に含まれないものはどれか？', opts: ['合法的支配', '伝統的支配', 'カリスマ的支配', '経済的支配'], ans: 3, explain: 'ウェーバーの支配の3類型は①合法的支配（法律に基づく。官僚制が典型）②伝統的支配（慣習に基づく）③カリスマ的支配（指導者の資質に基づく）。' },
+      { q: 'テンニースが提唱した「ゲマインシャフト」の説明として正しいものはどれか？', opts: ['利害関係に基づく結合体', '血縁・地縁に基づく自然的な共同体', '契約によって成立する組織', '官僚制に基づく近代組織'], ans: 1, explain: 'ゲマインシャフト（共同社会）=家族・村落など自然発生的な共同体。ゲゼルシャフト（利益社会）=会社・国家など意図的に形成された利益社会。近代化=ゲマインシャフトからゲゼルシャフトへの移行。' }
+    ]
+  },
+  // ===== 科目群2 =====
+  { id: 4, name: '社会福祉の原理と政策', icon: '📜', group: 1, questions: 9, progress: 0,
+    desc: '【9問出題・最重要】社会福祉の理念・歴史・福祉政策・福祉レジーム。他科目の基盤となる。',
+    keyPoints: [
+      '福祉三法（1946-50）：生活保護法・児童福祉法・身体障害者福祉法。覚え方→「生児身（せいじしん）」',
+      '福祉六法（+1960年代）：+知的障害者福祉法・老人福祉法・母子福祉法。覚え方→「知老母（ちろうぼ）を追加」',
+      'エスピン-アンデルセンの福祉レジーム3類型：自由主義（米英）・保守主義（独仏）・社会民主主義（北欧）',
+      '社会福祉法（2000年）：措置から契約へ。利用者本位・地域福祉の推進・福祉サービスの質の向上',
+      'ベヴァリッジ報告（1942年英国）：「ゆりかごから墓場まで」社会保障の5大巨悪（窮乏・疾病・無知・不潔・怠惰）'
+    ],
+    quizzes: [
+      { q: '福祉三法に含まれないものはどれか？', opts: ['生活保護法', '児童福祉法', '身体障害者福祉法', '老人福祉法'], ans: 3, explain: '福祉三法は生活保護法（1950）・児童福祉法（1947）・身体障害者福祉法（1949）。老人福祉法は1963年で福祉六法体制の一つ。' },
+      { q: 'エスピン-アンデルセンの福祉レジームで、日本が最も近いとされる類型はどれか？', opts: ['自由主義レジーム', '保守主義レジーム', '社会民主主義レジーム', '東アジアレジーム'], ans: 1, explain: '日本は保守主義レジーム（大陸ヨーロッパ型）に近いとされる。社会保険中心、家族の役割が大きい、企業福祉が発達、などの特徴が共通。ただし「東アジア型」として独自の類型とする議論もある。' },
+      { q: 'ベヴァリッジ報告（1942年）で示された「5大巨悪」に含まれないものはどれか？', opts: ['窮乏（Want）', '疾病（Disease）', '犯罪（Crime）', '怠惰（Idleness）'], ans: 2, explain: '5大巨悪は窮乏（Want）・疾病（Disease）・無知（Ignorance）・不潔（Squalor）・怠惰（Idleness）。頭文字で「WDISI」。犯罪は含まれない。' }
+    ]
+  },
+  { id: 5, name: '社会保障', icon: '🛡️', group: 1, questions: 9, progress: 0,
+    desc: '【9問出題・最重要】年金・医療・介護・雇用・労災の社会保険5制度＋社会扶助。毎年安定出題。',
+    keyPoints: [
+      '社会保険5種：医療・年金・介護・雇用・労災。覚え方→「いねんかいこうろう」',
+      '国民皆保険・皆年金：1961年達成。全国民がいずれかの医療保険・年金に加入',
+      '介護保険（2000年施行）：保険者=市町村、第1号被保険者=65歳以上、第2号=40-64歳',
+      '年金制度の2階建て：1階=国民年金（基礎年金）、2階=厚生年金。自営業は1階のみ',
+      '社会保障給付費の構成：年金が最大（約50%）、次いで医療（約30%）、福祉その他（約20%）'
+    ],
+    quizzes: [
+      { q: '介護保険制度の保険者（運営主体）はどこか？', opts: ['国', '都道府県', '市町村（特別区を含む）', '社会保険診療報酬支払基金'], ans: 2, explain: '介護保険の保険者は市町村及び特別区。要介護認定も市町村が行う。広域連合を設立して共同運営する場合もある。国・都道府県は財政負担や制度設計の役割。' },
+      { q: '国民皆保険・皆年金が達成された年はいつか？', opts: ['1947年', '1961年', '1973年', '2000年'], ans: 1, explain: '1961年（昭和36年）に国民健康保険法・国民年金法の全面施行により、全国民がいずれかの保険に加入する皆保険・皆年金体制が確立。日本の社会保障の大きな転換点。' },
+      { q: '社会保障給付費で最も大きな割合を占めるのはどれか？', opts: ['医療', '年金', '福祉その他', '介護'], ans: 1, explain: '社会保障給付費は年金が約50%で最大。次いで医療が約30%、福祉その他（介護含む）が約20%。高齢化の進行で年金・医療の割合は増加傾向。' }
+    ]
+  },
+  { id: 6, name: '権利擁護を支える法制度', icon: '⚖️', group: 1, questions: 7, progress: 0,
+    desc: '成年後見制度・日常生活自立支援事業・虐待防止法・個人情報保護。法律系で苦手な人多い。',
+    keyPoints: [
+      '成年後見制度の3類型：後見（判断能力を欠く）・保佐（著しく不十分）・補助（不十分）',
+      '法定後見と任意後見：法定=家裁が選任、任意=本人が事前に契約。判断能力があるうちに任意後見',
+      '日常生活自立支援事業：実施主体=都道府県社協（窓口は市町村社協）。福祉サービス利用援助・金銭管理等',
+      '虐待防止3法：高齢者虐待防止法(2006)・障害者虐待防止法(2012)・児童虐待防止法(2000)',
+      '個人情報保護法：個人情報取扱事業者の義務。要配慮個人情報（病歴等）は本人同意なく取得不可'
+    ],
+    quizzes: [
+      { q: '成年後見制度で「保佐」の対象となるのはどのような人か？', opts: ['判断能力を欠く状況にある人', '判断能力が著しく不十分な人', '判断能力が不十分な人', '判断能力に問題がない人'], ans: 1, explain: '後見=判断能力を欠く常況、保佐=判断能力が著しく不十分、補助=判断能力が不十分。重い順に後見→保佐→補助。保佐人は民法13条の重要な法律行為について同意権・取消権を持つ。' },
+      { q: '日常生活自立支援事業の実施主体はどこか？', opts: ['市町村', '都道府県社会福祉協議会', '地域包括支援センター', '家庭裁判所'], ans: 1, explain: '日常生活自立支援事業の実施主体は都道府県社会福祉協議会（指定都市社協を含む）。ただし窓口は市町村社協が担う。成年後見制度との違いに注意。' },
+      { q: '高齢者虐待防止法に規定する虐待の種類に含まれないものはどれか？', opts: ['身体的虐待', '心理的虐待', '経済的虐待', '社会的虐待'], ans: 3, explain: '高齢者虐待防止法の5類型は①身体的虐待 ②介護等放棄（ネグレクト）③心理的虐待 ④性的虐待 ⑤経済的虐待。「社会的虐待」は法律上の類型にはない。' }
+    ]
+  },
+  // ===== 科目群3 =====
+  { id: 7, name: '地域福祉と包括的支援体制', icon: '🏘️', group: 2, questions: 7, progress: 0,
+    desc: '地域福祉の理念・社協・地域包括支援センター・重層的支援体制。近年の法改正に注目。',
+    keyPoints: [
+      '地域包括ケアシステム：住まい・医療・介護・予防・生活支援が一体的に提供される仕組み',
+      '社会福祉協議会（社協）：地域福祉の推進を図ることを目的とする民間団体。全国・都道府県・市区町村に設置',
+      '重層的支援体制整備事業（2021年〜）：断らない相談支援・参加支援・地域づくりに向けた支援の3つの柱',
+      '地域福祉計画：市町村が策定（努力義務→2018年から義務化へ）。住民参加が原則',
+      '民生委員：厚生労働大臣が委嘱。任期3年。児童委員を兼務。無給のボランティア。覚え方→「厚3児無（こうさんじむ）」'
+    ],
+    quizzes: [
+      { q: '重層的支援体制整備事業の3つの柱に含まれないものはどれか？', opts: ['断らない相談支援', '参加支援', '地域づくりに向けた支援', '経済的自立支援'], ans: 3, explain: '重層的支援体制整備事業（社会福祉法106条の4）は①断らない相談支援 ②参加支援 ③地域づくりに向けた支援の3本柱。属性・世代を問わない包括的支援。2021年施行。' },
+      { q: '民生委員について正しいものはどれか？', opts: ['都道府県知事が委嘱する', '任期は5年である', '児童委員を兼ねる', '有給の公務員である'], ans: 2, explain: '民生委員は①厚生労働大臣が委嘱 ②任期3年 ③児童委員を兼ねる ④無報酬（ボランティア）。民生委員法に規定。非常勤の地方公務員とみなされる場合がある。' },
+      { q: '地域包括支援センターに配置が義務付けられている3職種の組み合わせで正しいものはどれか？', opts: ['医師・看護師・社会福祉士', '保健師・社会福祉士・主任介護支援専門員', '社会福祉士・精神保健福祉士・介護福祉士', '保健師・医師・介護支援専門員'], ans: 1, explain: '地域包括支援センターの3職種は保健師・社会福祉士・主任介護支援専門員（主任ケアマネ）。これらが協働して総合相談・権利擁護・包括的ケアマネジメント等を行う。' }
+    ]
+  },
+  { id: 8, name: '障害者福祉', icon: '♿', group: 2, questions: 7, progress: 0,
+    desc: '障害者総合支援法・障害福祉サービス・障害者権利条約・合理的配慮。法改正が頻出。',
+    keyPoints: [
+      '障害者総合支援法（2013年）：対象に難病を追加。「障害程度区分」→「障害支援区分」に改称',
+      '合理的配慮の提供義務：2024年4月から民間事業者も義務化（改正障害者差別解消法）',
+      '障害支援区分：区分1〜6（6が最重度）。市町村が認定。介護給付利用には区分認定が必要',
+      '障害者権利条約：2006年国連採択、日本は2014年批准。「Nothing about us without us」（私たち抜きに私たちのことを決めないで）',
+      '障害福祉サービスの体系：介護給付（居宅介護等）と訓練等給付（就労移行支援等）の2類型'
+    ],
+    quizzes: [
+      { q: '障害者総合支援法で新たに障害者の範囲に加えられたのはどれか？', opts: ['知的障害者', '精神障害者', '難病患者', '高齢障害者'], ans: 2, explain: '障害者総合支援法（2013年）で制度の谷間にあった難病患者が新たに対象に。障害者自立支援法からの改称時に追加。対象は政令で定める疾病（366疾病／2024年時点）。' },
+      { q: '障害者差別解消法で2024年4月から義務化されたものはどれか？', opts: ['障害者雇用率の引上げ', '民間事業者による合理的配慮の提供', '手話通訳者の配置', 'バリアフリー設備の設置'], ans: 1, explain: '改正障害者差別解消法（2024年4月施行）により、それまで「努力義務」だった民間事業者の合理的配慮の提供が「義務」に格上げ。行政機関は従前から義務だった。' },
+      { q: '障害支援区分の段階として正しいものはどれか？', opts: ['要支援1〜2、要介護1〜5', '区分1〜6', '軽度・中度・重度の3段階', 'A〜Dの4段階'], ans: 1, explain: '障害支援区分は区分1〜6の6段階（6が最重度）。介護保険の要介護認定とは別の仕組み。市町村審査会が認定。介護給付の利用には障害支援区分の認定が必要。' }
+    ]
+  },
+  { id: 9, name: '刑事司法と福祉', icon: '🔒', group: 2, questions: 7, progress: 0,
+    desc: '更生保護・医療観察制度・少年司法・地域生活定着支援センター。比較的新しい科目。',
+    keyPoints: [
+      '更生保護法：保護観察・仮釈放・更生緊急保護・生活環境の調整が主な内容',
+      '地域生活定着支援センター：矯正施設退所者の社会復帰を支援。都道府県に設置。社会福祉士が関わる',
+      '医療観察法（2005年施行）：心神喪失等で重大な他害行為を行った者の医療と社会復帰。社会復帰調整官が配置',
+      '少年法：20歳未満が対象。家庭裁判所が審判。18・19歳は「特定少年」として厳罰化（2022年改正）',
+      '保護司：法務大臣が委嘱する非常勤の国家公務員。無給。保護観察対象者の指導・援助を行う'
+    ],
+    quizzes: [
+      { q: '地域生活定着支援センターの主な役割はどれか？', opts: ['生活保護受給者の就労支援', '矯正施設退所者の社会復帰支援', '障害者の地域移行支援', '高齢者の在宅生活支援'], ans: 1, explain: '地域生活定着支援センターは高齢・障害のある矯正施設退所者の社会復帰を支援。コーディネート業務（入所中からの調整）・フォローアップ業務・相談支援業務を行う。' },
+      { q: '医療観察法に基づき配置される専門職はどれか？', opts: ['精神保健参与員', '社会復帰調整官', '保護司', '家庭裁判所調査官'], ans: 1, explain: '社会復帰調整官は保護観察所に配置。精神保健福祉士等の資格を持つ。対象者の生活環境の調査・調整、処遇の実施計画の作成、精神保健観察を行う。' },
+      { q: '2022年の少年法改正で18歳・19歳はどのように位置づけられたか？', opts: ['少年法の対象外となった', '特定少年として位置づけられた', '成人と同じ扱いとなった', '保護処分の対象から外れた'], ans: 1, explain: '2022年改正で18・19歳は「特定少年」に。少年法の適用は維持しつつ、検察官送致（逆送）の範囲拡大、実名報道の一部解禁など、より厳しい取扱いに。民法の成年年齢引下げ（18歳）との整合。' }
+    ]
+  },
+  // ===== 科目群4 =====
+  { id: 10, name: 'ソーシャルワークの基盤と専門職', icon: '🤝', group: 3, questions: 7, progress: 0,
+    desc: 'SW専門職の定義・価値・倫理・歴史。バイスティックの7原則は必出。',
+    keyPoints: [
+      'バイスティックの7原則：個別化・意図的な感情表出・統制された情緒的関与・受容・非審判的態度・自己決定・秘密保持。覚え方→「こいとじゅひじひ」',
+      'ソーシャルワーク専門職のグローバル定義（2014年）：社会変革・社会開発・社会的結束の促進、エンパワメントと解放',
+      'リッチモンド：「ケースワークの母」。著書「社会診断」（1917）で専門的方法論を確立',
+      'ソーシャルワークの価値：人間の尊厳・社会正義・人権・集団的責任・多様性の尊重',
+      '倫理的ジレンマ：相反する倫理原則が衝突する状況。例）クライエントの自己決定 vs 生命の安全'
+    ],
+    quizzes: [
+      { q: 'バイスティックの7原則に含まれないものはどれか？', opts: ['個別化', '受容', '自己決定', '平等'], ans: 3, explain: '7原則は①個別化 ②意図的な感情表出 ③統制された情緒的関与 ④受容 ⑤非審判的態度 ⑥自己決定 ⑦秘密保持。「平等」は含まれない。援助関係形成の基本原則。' },
+      { q: 'メアリー・リッチモンドの業績として正しいものはどれか？', opts: ['グループワークの体系化', 'ケースワークの専門的方法論の確立', 'コミュニティ・オーガニゼーションの提唱', 'ノーマライゼーションの理念の確立'], ans: 1, explain: 'リッチモンドは1917年「社会診断」でケースワークの方法を体系化し「ケースワークの母」と呼ばれる。「ケースワークとは何か」（1922年）も重要著作。' },
+      { q: 'ソーシャルワーク専門職のグローバル定義（2014年）のキーワードに含まれないものはどれか？', opts: ['社会変革', '社会開発', 'エンパワメント', '医療的支援'], ans: 3, explain: '2014年のグローバル定義のキーワードは社会変革・社会開発・社会的結束の促進・エンパワメントと解放。医療的支援は含まれない。IFSW/IASSWが採択。' }
+    ]
+  },
+  { id: 11, name: 'ソーシャルワークの理論と方法', icon: '🔧', group: 3, questions: 9, progress: 0,
+    desc: '【共通9問＋専門9問＝計18問で最重要】面接技法・援助過程・各種モデル/アプローチ。',
+    keyPoints: [
+      '援助過程：インテーク→アセスメント→プランニング→介入(実施)→モニタリング→終結・評価。覚え方→「インアプカモシュウ」',
+      'ストレングスモデル：問題ではなくクライエントの「強み」に焦点を当てる。ラップ＆ゴスチャが提唱',
+      'エコロジカルモデル（生態学的モデル）：人と環境の交互作用（トランザクション）に着目。ジャーメインとギッターマン',
+      '課題中心アプローチ：リードとエプスタインが開発。短期間・計画的に具体的課題を解決',
+      'ナラティブアプローチ：クライエントの語り（ストーリー）を重視。ドミナントストーリーをオルタナティブストーリーに書き換える'
+    ],
+    quizzes: [
+      { q: 'ソーシャルワークの援助過程で「アセスメント」の次に来る段階はどれか？', opts: ['インテーク', 'モニタリング', 'プランニング', '終結'], ans: 2, explain: '正しい順序はインテーク（受理面接）→アセスメント（事前評価）→プランニング（支援計画策定）→介入（実施）→モニタリング（経過観察）→終結・評価。' },
+      { q: 'エコロジカルモデルを提唱した人物の組み合わせで正しいものはどれか？', opts: ['パールマンとホリス', 'ジャーメインとギッターマン', 'リードとエプスタイン', 'ラップとゴスチャ'], ans: 1, explain: 'ジャーメインとギッターマンが生活モデル（エコロジカルモデル）を提唱。「人と環境の交互作用（トランザクション）」に着目。生態学の概念を応用。' },
+      { q: 'ストレングスモデルの説明として最も適切なものはどれか？', opts: ['問題の原因を深く分析する', 'クライエントの強みや可能性に焦点を当てる', '短期間で具体的な課題を解決する', '過去の経験を語り直す'], ans: 1, explain: 'ストレングスモデルはクライエントの病理や問題ではなく、強み・能力・資源に焦点。ラップ＆ゴスチャが精神障害者支援で体系化。リカバリーの考え方と親和性が高い。' }
+    ]
+  },
+  { id: 12, name: '社会福祉調査の基礎', icon: '📊', group: 3, questions: 7, progress: 0,
+    desc: '量的調査・質的調査・統計の基礎・調査倫理。基礎をしっかり押さえれば得点源。',
+    keyPoints: [
+      '量的調査：数値化→統計分析→一般化。アンケート、実験など。仮説検証型',
+      '質的調査：意味の理解→記述→理論生成。インタビュー、参与観察など。仮説生成型',
+      '信頼性：同じ条件で繰り返し測定した時の一貫性。再テスト法、折半法など',
+      '妥当性：測りたいものを正しく測れているか。内容的妥当性・基準関連妥当性・構成概念妥当性',
+      '標本抽出：無作為抽出（単純・層化・多段階・系統）と有意抽出（便宜的・スノーボールなど）'
+    ],
+    quizzes: [
+      { q: '質的調査の特徴として正しいものはどれか？', opts: ['仮説の検証を目的とする', '大規模サンプルから一般化を目指す', '対象者の語りや行動の意味を深く理解する', '数値データの統計的分析を行う'], ans: 2, explain: '質的調査は少数の対象者から深い理解を得ることを目的とし、仮説生成型。量的調査が「広く浅く」なら質的調査は「狭く深く」。グラウンデッド・セオリーなどが方法論。' },
+      { q: '「信頼性」の説明として正しいものはどれか？', opts: ['測りたいものを正確に測れている', '同じ条件で測定した時の結果の一貫性', '調査対象者の代表性が確保されている', '研究倫理が遵守されている'], ans: 1, explain: '信頼性は測定の一貫性・安定性。同じものを2回測って同じ結果が出るか。妥当性は「測りたいものを正しく測れているか」。信頼性が高くても妥当性が低い場合がある。' },
+      { q: '無作為抽出法に該当しないものはどれか？', opts: ['単純無作為抽出法', '層化抽出法', '系統抽出法', 'スノーボール抽出法'], ans: 3, explain: 'スノーボール（雪だるま式）抽出法は有意抽出法。調査対象者から次の対象者を紹介してもらう。無作為ではないため一般化には限界がある。接近困難な集団の調査に有用。' }
+    ]
+  },
+  // ===== 科目群5 =====
+  { id: 13, name: '高齢者福祉', icon: '👴', group: 4, questions: 7, progress: 0,
+    desc: '介護保険制度の詳細・地域包括支援センター・認知症施策。介護保険の仕組みが最頻出。',
+    keyPoints: [
+      '介護保険の被保険者：第1号=65歳以上（原因問わず）、第2号=40-64歳（特定疾病のみ）。覚え方→「65は何でも、40は特定」',
+      '要介護認定の流れ：申請→認定調査（訪問）→一次判定（コンピュータ）→二次判定（介護認定審査会）→結果通知',
+      '地域包括支援センター：3職種配置。総合相談・権利擁護・包括的ケアマネジメント・介護予防ケアマネジメントの4機能',
+      '認知症施策推進大綱（2019年）：共生と予防が2本柱',
+      '地域密着型サービス：市町村が指定・監督。小規模多機能型居宅介護、認知症対応型グループホームなど'
+    ],
+    quizzes: [
+      { q: '介護保険の第2号被保険者が介護サービスを利用できるのはどのような場合か？', opts: ['65歳以上になった場合', '特定疾病が原因で要介護状態になった場合', '医師の診断書がある場合', '所得が一定以下の場合'], ans: 1, explain: '第2号被保険者（40-64歳）は特定疾病（16疾病。がん末期、関節リウマチ、初老期認知症など）が原因の場合のみ利用可能。交通事故による障害などは対象外。' },
+      { q: '要介護認定で一次判定を行うのはどこか？', opts: ['主治医', '介護認定審査会', 'コンピュータによる判定', '地域包括支援センター'], ans: 2, explain: '一次判定はコンピュータによる判定（認定調査票+主治医意見書のデータ入力）。二次判定は保健・医療・福祉の学識経験者で構成される介護認定審査会が行う。' },
+      { q: '認知症施策推進大綱（2019年）の2つの柱はどれか？', opts: ['治療と介護', '共生と予防', '入院と在宅', '自立と支援'], ans: 1, explain: '認知症施策推進大綱（2019年）は「共生」（認知症になっても地域で暮らせる社会）と「予防」（なることを遅らせる・進行を緩やかにする）の2本柱。新オレンジプランを発展。' }
+    ]
+  },
+  { id: 14, name: '児童・家庭福祉', icon: '👶', group: 4, questions: 7, progress: 0,
+    desc: 'こども家庭庁・児童虐待対応・子育て支援・社会的養護。組織再編が頻出テーマ。',
+    keyPoints: [
+      'こども家庭庁（2023年4月発足）：内閣府の外局。子ども政策の司令塔。こども基本法と同時施行',
+      '児童虐待の通告義務：国民全体に通告義務あり（児童福祉法25条）。児童相談所の虐待対応ダイヤル=189（いちはやく）',
+      '児童虐待の4類型：身体的虐待・性的虐待・ネグレクト・心理的虐待。心理的虐待が最多（DV目撃を含む）',
+      '要保護児童対策地域協議会（要対協）：関係機関の連携・情報共有の場。守秘義務あり',
+      '社会的養護：里親制度・児童養護施設・乳児院など。里親委託率の向上が政策目標'
+    ],
+    quizzes: [
+      { q: 'こども家庭庁はどの組織に置かれているか？', opts: ['厚生労働省', '文部科学省', '内閣府の外局', '法務省'], ans: 2, explain: 'こども家庭庁は内閣府の外局として2023年4月に発足。こども基本法に基づく「こども大綱」を策定。従来、厚労省・内閣府・文科省に分散していた子ども政策を一元化。' },
+      { q: '児童虐待の4類型のうち、最も報告件数が多いのはどれか？', opts: ['身体的虐待', '性的虐待', 'ネグレクト', '心理的虐待'], ans: 3, explain: '心理的虐待が最多（全体の約60%）。面前DV（子どもの前での配偶者への暴力）が心理的虐待に含まれるため。次いで身体的虐待、ネグレクトの順。' },
+      { q: '児童虐待を発見した際の通告義務があるのは誰か？', opts: ['医師と教師のみ', '児童福祉に関わる専門職のみ', '公務員のみ', '国民全体'], ans: 3, explain: '児童福祉法25条により、要保護児童を発見した者は「すべて」通告義務がある。職種は問わない。2004年の児童虐待防止法改正で「虐待を受けたと思われる」場合にも拡大。' }
+    ]
+  },
+  { id: 15, name: '貧困に対する支援', icon: '💰', group: 4, questions: 7, progress: 0,
+    desc: '生活保護制度・生活困窮者自立支援法・ホームレス支援。4原理4原則は鉄板。',
+    keyPoints: [
+      '生活保護の4原理：①国家責任 ②無差別平等 ③最低生活保障 ④補足性。覚え方→「国無最補（くにむさいほ）」',
+      '生活保護の4原則：①申請保護 ②基準及び程度 ③必要即応 ④世帯単位。覚え方→「申基必世（しんきひつよ）」',
+      '生活保護の8扶助：生活・教育・住宅・医療・介護・出産・生業・葬祭。覚え方→「生教住医介出生葬」',
+      '生活困窮者自立支援法（2015年施行）：自立相談支援事業（必須）・住居確保給付金（必須）が柱',
+      '補足性の原理：生活保護は他の制度や資産活用が優先。最後のセーフティネット'
+    ],
+    quizzes: [
+      { q: '生活保護の4原理に含まれないものはどれか？', opts: ['国家責任の原理', '無差別平等の原理', '自己責任の原理', '補足性の原理'], ans: 2, explain: '4原理は国家責任・無差別平等・最低生活保障・補足性。「自己責任」は含まれない。生活保護法は国の責任で最低限度の生活を保障する制度。' },
+      { q: '生活保護の8種類の扶助に含まれないものはどれか？', opts: ['住宅扶助', '教育扶助', '交通扶助', '医療扶助'], ans: 2, explain: '8扶助は生活・教育・住宅・医療・介護・出産・生業・葬祭。「交通扶助」はない。医療扶助と介護扶助は現物給付、他は金銭給付が原則。' },
+      { q: '生活困窮者自立支援法で必須事業とされているものはどれか？', opts: ['就労準備支援事業', '自立相談支援事業', '家計改善支援事業', '一時生活支援事業'], ans: 1, explain: '必須事業は①自立相談支援事業 ②住居確保給付金の2つ。就労準備支援・家計改善支援・一時生活支援・子どもの学習支援は任意事業。2018年改正で就労準備と家計改善は努力義務に。' }
+    ]
+  },
+  { id: 16, name: '保健医療と福祉', icon: '🏨', group: 4, questions: 7, progress: 0,
+    desc: '医療制度・MSW（医療ソーシャルワーカー）・チーム医療・地域医療構想。',
+    keyPoints: [
+      'MSW（医療ソーシャルワーカー）：保健医療機関での社会福祉専門職。退院支援・経済的問題・心理社会的支援',
+      'チーム医療：医師・看護師・薬剤師・リハ職・MSW等が協働。多職種連携（IPW）',
+      '診療報酬制度：医療サービスの公定価格。2年に1度改定。出来高払いとDPC（包括払い）',
+      '地域医療構想：2025年に向けた病床機能の再編。高度急性期・急性期・回復期・慢性期の4機能',
+      '医療法上の医療施設：病院（20床以上）と診療所（19床以下または無床）。覚え方→「20で病院」'
+    ],
+    quizzes: [
+      { q: '医療法で「病院」と「診療所」の区別の基準となる病床数はいくつか？', opts: ['10床', '20床', '50床', '100床'], ans: 1, explain: '病院は20床以上の入院施設を有する医療施設。19床以下または無床が診療所。医療法第1条の5に規定。特定機能病院（高度医療）や地域医療支援病院は病院の中の特別な類型。' },
+      { q: 'MSW（医療ソーシャルワーカー）の業務に含まれないものはどれか？', opts: ['退院支援', '経済的問題の相談支援', '診断や処方', '地域の関係機関との連携'], ans: 2, explain: '診断や処方は医師の業務でありMSWは行わない。MSWは療養中の心理的・社会的問題の解決、退院援助、社会復帰援助、受診・受療援助、経済的問題の解決援助等を行う。' },
+      { q: '地域医療構想で分類される4つの病床機能に含まれないものはどれか？', opts: ['高度急性期', '回復期', '慢性期', '予防期'], ans: 3, explain: '4機能は高度急性期・急性期・回復期・慢性期。「予防期」はない。各地域で2025年の必要病床数を推計し、機能分化と連携を進める。地域医療構想調整会議で協議。' }
+    ]
+  },
+  // ===== 科目群6（専門） =====
+  { id: 17, name: 'ソーシャルワークの基盤と専門職（専門）', icon: '🎓', group: 5, questions: 7, progress: 0,
+    desc: 'ミクロ・メゾ・マクロ実践・多職種連携・スーパービジョン。共通科目をさらに深掘り。',
+    keyPoints: [
+      'ミクロ・メゾ・マクロ：ミクロ=個人・家族、メゾ=グループ・組織、マクロ=地域・社会・政策',
+      'スーパービジョンの3機能：管理的・教育的・支持的。覚え方→「カンキョウシ（管教支）」',
+      'コンピテンシー（実践能力）：知識・技術・価値を統合して発揮する能力',
+      '多職種連携（IPW）とIPE（専門職連携教育）：異なる専門職が協働する実践と教育',
+      'ジェネラリスト・ソーシャルワーク：特定の対象や方法に限定せず、様々な問題に対応できる総合的実践'
+    ],
+    quizzes: [
+      { q: 'スーパービジョンの3つの機能の組み合わせで正しいものはどれか？', opts: ['管理的・教育的・支持的', '指導的・治療的・予防的', '計画的・実践的・評価的', '個別的・集団的・地域的'], ans: 0, explain: '管理的機能（業務管理・組織運営）・教育的機能（知識・技術の向上）・支持的機能（精神的サポート・バーンアウト防止）。カデューシンが体系化。' },
+      { q: 'ソーシャルワークの「メゾレベル」の実践対象はどれか？', opts: ['個人と家族', 'グループと組織', '地域社会', '国の政策'], ans: 1, explain: 'ミクロ=個人・家族への直接的支援、メゾ=グループ・組織レベルの支援、マクロ=地域社会・制度・政策レベルの働きかけ。ジェネラリストSWは3レベル全てに対応。' },
+      { q: 'ジェネラリスト・ソーシャルワークの特徴として正しいものはどれか？', opts: ['特定の対象者に限定した専門的実践', '医療分野に特化した支援', '様々な問題に対応できる総合的な実践', '個人療法のみを行う実践'], ans: 2, explain: 'ジェネラリストSWは特定の対象・方法・分野に限定せず、ミクロ・メゾ・マクロの各レベルで多様な問題に対応する総合的実践。日本の社会福祉士教育の基本理念。' }
+    ]
+  },
+  { id: 18, name: 'ソーシャルワークの理論と方法（専門）', icon: '📐', group: 5, questions: 9, progress: 0,
+    desc: '【9問出題】事例分析・記録・アウトリーチ・ネットワーキング・ケアマネジメント。実践的。',
+    keyPoints: [
+      'SOAP記録：S（主観的情報）O（客観的情報）A（アセスメント）P（計画）。覚え方→「ソープ」',
+      'アウトリーチ：援助者側からクライエントに積極的に出向く。引きこもり支援等で重要',
+      'ケアマネジメント：ケアプラン作成→サービス調整→モニタリングの一連のプロセス',
+      'ソーシャル・アクション：社会変革のための組織的活動。政策提言・署名活動・デモなど',
+      'エンパワメント：クライエント自身の力を引き出し強化する。「パワーレスな状態からの脱却」ソロモンが提唱'
+    ],
+    quizzes: [
+      { q: 'SOAP記録の「A」が表すものはどれか？', opts: ['Action（行動）', 'Assessment（アセスメント）', 'Approach（アプローチ）', 'Advice（助言）'], ans: 1, explain: 'S=Subjective（主観的データ。クライエントの訴え等）、O=Objective（客観的データ。観察所見等）、A=Assessment（アセスメント。SとOに基づく分析）、P=Plan（計画）。問題志向型記録（POS）で用いる。' },
+      { q: 'アウトリーチの説明として最も適切なものはどれか？', opts: ['クライエントが来所するのを待つ', '援助者がクライエントの元に出向く', 'グループワークを実施する', '電話相談を行う'], ans: 1, explain: 'アウトリーチは「手を伸ばす」の意味。援助者側から積極的にクライエントの元に出向く。自ら支援を求めない/求められない人（引きこもり、ホームレス等）への支援に不可欠。' },
+      { q: 'エンパワメントの概念をソーシャルワークに導入したのは誰か？', opts: ['リッチモンド', 'バイスティック', 'ソロモン', 'パールマン'], ans: 2, explain: 'バーバラ・ソロモンが1976年の著書「Black Empowerment」でソーシャルワークにエンパワメント概念を導入。黒人コミュニティのパワーレスな状態からの脱却を論じた。' }
+    ]
+  },
+  { id: 19, name: '福祉サービスの組織と経営', icon: '🏢', group: 5, questions: 7, progress: 0,
+    desc: '社会福祉法人・NPO法人・福祉サービスの質の管理・リーダーシップ・人材管理。',
+    keyPoints: [
+      '社会福祉法人：社会福祉事業を行うことを目的。所轄庁の認可が必要。収益事業も可能',
+      '第三者評価：福祉サービスの質を第三者機関が評価。受審は努力義務（社会的養護関係施設は義務）',
+      '福祉サービスの苦情解決：運営適正化委員会（都道府県社協に設置）。施設の苦情受付担当者→第三者委員→運営適正化委員会の3段階',
+      'NPO法人：特定非営利活動促進法に基づく。所轄庁は都道府県知事（政令市市長）。認証制',
+      'PDCAサイクル：Plan（計画）→Do（実行）→Check（評価）→Act（改善）。質の継続的改善の手法'
+    ],
+    quizzes: [
+      { q: '社会福祉法人の設立に必要なものはどれか？', opts: ['届出', '認可', '認証', '登録'], ans: 1, explain: '社会福祉法人は所轄庁の「認可」が必要。NPO法人は「認証」。一般社団法人・一般財団法人は「登記」のみ。社会福祉法人は公益性が高いため、厳格な認可制。' },
+      { q: '福祉サービスの苦情解決の仕組みで、都道府県社会福祉協議会に設置されるのはどれか？', opts: ['苦情受付担当者', '第三者委員', '運営適正化委員会', '福祉オンブズマン'], ans: 2, explain: '苦情解決の3段階：①施設内の苦情受付担当者 ②第三者委員（中立的立場）③運営適正化委員会（都道府県社協に設置）。利用者が施設内で解決できない場合に上位に申し出る。' },
+      { q: 'NPO法人の設立に必要な手続きはどれか？', opts: ['所轄庁の認可', '所轄庁の認証', '裁判所の許可', '届出のみ'], ans: 1, explain: 'NPO法人は特定非営利活動促進法に基づき、所轄庁（都道府県知事等）の「認証」で設立。社会福祉法人の「認可」より要件が緩やか。認証は書類要件を満たせば原則認められる。' }
+    ]
+  },
+];
+
+// ===== STATE (with localStorage) =====
+const STORAGE_KEY = 'swExamApp';
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch(e) {}
+  return { streak: 0, quizCorrect: 0, studiedToday: [], todosDone: [], badges: [], lastStudyDate: null, totalQuizAttempts: 0, subjectProgress: {}, userName: '', level: '', motivation: '', dailyMinutes: 30 };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+function getUserName() { return state.userName || 'あなた'; }
+
+// ===== ONBOARDING =====
+let obCurrentStep = 1;
+let obSelections = {};
+
+function selectOpt(el, groupId) {
+  document.querySelectorAll(`#${groupId} .ob-opt`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  obSelections[groupId] = el.dataset.val;
+  // Enable next button
+  const btnMap = { obLevel: 'obBtn2', obMotiv: 'obBtn3', obTime: 'obBtn4' };
+  if (btnMap[groupId]) document.getElementById(btnMap[groupId]).disabled = false;
+}
+
+function obNext(step) {
+  // Update name in step titles
+  const name = document.getElementById('obName').value.trim() || 'あなた';
+  if (step === 2) {
+    document.getElementById('obStep2Title').textContent = `${name}、社会福祉士の勉強どのくらい進んでる？`;
+  }
+  if (step === 3) {
+    document.getElementById('obStep3Title').textContent = `${name}はどうして社会福祉士を目指すの？`;
+  }
+  if (step === 4) {
+    document.getElementById('obStep4Title').textContent = `${name}、1日どのくらい勉強できそう？`;
+  }
+
+  // Hide current, show next
+  document.getElementById(`obStep${obCurrentStep}`).classList.remove('active');
+  document.getElementById(`obStep${step}`).classList.add('active');
+
+  // Update dots
+  document.getElementById(`obDot${obCurrentStep}`).classList.remove('active');
+  document.getElementById(`obDot${obCurrentStep}`).classList.add('done');
+  document.getElementById(`obDot${step}`).classList.add('active');
+
+  obCurrentStep = step;
+}
+
+function obComplete() {
+  const name = document.getElementById('obName').value.trim() || 'あなた';
+
+  // Save to state
+  state.userName = name;
+  state.level = obSelections.obLevel || 'zero';
+  state.motivation = obSelections.obMotiv || 'challenge';
+  state.dailyMinutes = parseInt(obSelections.obTime) || 30;
+  saveState();
+
+  // Build welcome message
+  const levelMsg = {
+    zero: 'ゼロからのスタート、全然大丈夫！\nこのアプリが全部ガイドするから安心して✨',
+    beginner: 'テキスト持ってるだけでもう一歩リード！\nここからサクサク進めよう💪',
+    intermediate: '過去問やったことあるなんてすごい！\nここからは弱点つぶしでグッと伸びるよ🚀',
+    advanced: 'かなり進んでる！\n仕上げと弱点チェックで合格を確実にしよう🏆'
+  };
+
+  const timeMsg = {
+    15: '1日15分でOK！毎日コツコツが最強の武器🌱',
+    30: '30分あれば十分！クイズ中心でサクッと進めよう📱',
+    60: '1時間取れるなんて最高！ガンガンいこう🔥',
+    90: 'やる気MAXじゃん！この勢いで突破しよう💫'
+  };
+
+  document.getElementById('obWelcomeName').textContent = `${name}、よろしくね！`;
+  document.getElementById('obWelcomeMsg').innerHTML = `
+    ${levelMsg[state.level] || levelMsg.zero}<br><br>
+    ${timeMsg[state.dailyMinutes] || timeMsg[30]}<br><br>
+    <strong>試験まであと約11ヶ月。<br>${name}専用の合格プランで進めていくよ！</strong>
+  `.replace(/\n/g, '<br>');
+
+  // Go to welcome step
+  obNext(5);
+}
+
+function finishOnboarding() {
+  document.getElementById('onboarding').classList.add('hidden');
+  init();
+}
+
+// Check if should show onboarding
+if (state.userName) {
+  document.getElementById('onboarding').classList.add('hidden');
+}
+
+// ===== BADGES =====
+const BADGES = [
+  { id: 'first_step', name: 'はじめの一歩', icon: '👣', desc: '最初のクイズに正解', condition: s => s.quizCorrect >= 1 },
+  { id: 'five_correct', name: '5問クリア', icon: '⭐', desc: '累計5問正解', condition: s => s.quizCorrect >= 5 },
+  { id: 'ten_correct', name: '10問突破', icon: '🌟', desc: '累計10問正解', condition: s => s.quizCorrect >= 10 },
+  { id: 'thirty_correct', name: '30問の壁', icon: '💫', desc: '累計30問正解', condition: s => s.quizCorrect >= 30 },
+  { id: 'fifty_correct', name: '半百の知恵', icon: '🏅', desc: '累計50問正解', condition: s => s.quizCorrect >= 50 },
+  { id: 'streak3', name: '3日連続', icon: '🔥', desc: '3日連続で学習', condition: s => s.streak >= 3 },
+  { id: 'streak7', name: '1週間継続', icon: '🔥', desc: '7日連続で学習', condition: s => s.streak >= 7 },
+  { id: 'streak30', name: '鉄人30日', icon: '🏆', desc: '30日連続で学習', condition: s => s.streak >= 30 },
+  { id: 'night_owl', name: '夜型勉強家', icon: '🦉', desc: '22時以降に学習', condition: () => new Date().getHours() >= 22 },
+  { id: 'early_bird', name: '朝活マスター', icon: '🐦', desc: '7時前に学習', condition: () => new Date().getHours() < 7 },
+  { id: 'all_subjects', name: '全科目制覇', icon: '👑', desc: '全19科目に挑戦', condition: s => { const touched = new Set(Object.keys(s.subjectProgress || {})); return touched.size >= 19; }},
+];
+
+function checkBadges() {
+  let newBadge = null;
+  BADGES.forEach(b => {
+    if (!state.badges.includes(b.id) && b.condition(state)) {
+      state.badges.push(b.id);
+      newBadge = b;
+    }
+  });
+  saveState();
+  return newBadge;
+}
+
+function renderBadges() {
+  const area = document.getElementById('badgesArea');
+  area.innerHTML = BADGES.map(b => {
+    const unlocked = state.badges.includes(b.id);
+    return `<div class="badge ${unlocked ? 'unlocked' : 'locked'}">
+      <span class="badge-icon">${b.icon}</span>
+      <span class="badge-name">${unlocked ? b.name : '???'}</span>
+    </div>`;
+  }).join('');
+}
+
+// ===== MOTIVATIONAL MESSAGES =====
+const MOTIV_MESSAGES = [
+  { text: () => `${getUserName()}、今日も開いてくれてありがとう！💕\nその一歩が合格につながるよ！`, sub: '— AIコーチより' },
+  { text: () => `「始めるのが一番難しい」って言うけど、\nもう始めてるじゃん！${getUserName()}すごい！🎉`, sub: '— あなたの味方より' },
+  { text: () => `社会福祉士の勉強は「人を助ける力」を\n身につけること。${getUserName()}、かっこいいよ✨`, sub: '— 未来のあなたへ' },
+  { text: () => `${getUserName()}、今日3問解くだけでOK！\n3問で十分。ハードル低くいこう🌈`, sub: '— ゆるく、でも確実に' },
+  { text: () => `昨日より1つ多く覚えれば、\n11ヶ月後の${getUserName()}は別人だよ💪`, sub: '— 複利の力を信じて' },
+  { text: () => `ノリと勢いで試験も突破しよう！\n${getUserName()}の勢い、一番の武器だよ🔥`, sub: '— 全力応援中' },
+  { text: () => `疲れた日は5分だけでOK。\n${getUserName()}、開いたこと自体がもう偉い👏`, sub: '— 継続は力なり' },
+  { text: () => `60%取れば合格。\n${getUserName()}、満点じゃなくていい。6割でいいんだよ✌️`, sub: '— 完璧より合格' },
+  { text: () => `今日の${getUserName()}は昨日の${getUserName()}より\n確実に賢くなってる📈`, sub: '— データが証明してる' },
+  { text: () => `試験当日「やっておいてよかった」って\n${getUserName()}は絶対思えるから。今日もファイト！💖`, sub: '— 合格後の景色を想像して' },
+];
+
+function renderMotivMessage() {
+  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(),0,0)) / 86400000);
+  const msg = MOTIV_MESSAGES[dayOfYear % MOTIV_MESSAGES.length];
+  document.getElementById('motivCard').innerHTML = `
+    <div class="motiv-text">${msg.text().replace(/\n/g, '<br>')}</div>
+    <div class="motiv-sub">${msg.sub}</div>
+  `;
+}
+
+// ===== CELEBRATION =====
+const PRAISE_CORRECT = [
+  { emoji: '🎉', text: () => `正解！${getUserName()}天才かよ！` },
+  { emoji: '🔥', text: () => `正解！${getUserName()}その調子！` },
+  { emoji: '⭐', text: () => `${getUserName()}すごい！完璧！` },
+  { emoji: '💪', text: () => `正解！実力ついてきてる！` },
+  { emoji: '🎊', text: () => `${getUserName()}ナイス！自信持って！` },
+  { emoji: '🌟', text: () => `正解！どんどんいこう！` },
+  { emoji: '👏', text: () => `さすが${getUserName()}！もう覚えたね！` },
+  { emoji: '🏆', text: () => `正解！合格に近づいてる！` },
+  { emoji: '💯', text: () => `${getUserName()}パーフェクト！最高！` },
+  { emoji: '🚀', text: () => `正解！${getUserName()}止まらないね！` },
+];
+
+const PRAISE_WRONG = [
+  { emoji: '💡', text: () => `惜しい！${getUserName()}、次は取れる！` },
+  { emoji: '📖', text: () => `大丈夫、覚えればOK！` },
+  { emoji: '🌱', text: () => `間違いは成長の種！` },
+  { emoji: '💪', text: () => `${getUserName()}ドンマイ！次いこう！` },
+];
+
+function celebrate(isCorrect) {
+  const overlay = document.getElementById('celebOverlay');
+  const msgEl = document.getElementById('celebMsg');
+  const pool = isCorrect ? PRAISE_CORRECT : PRAISE_WRONG;
+  const praise = pool[Math.floor(Math.random() * pool.length)];
+
+  msgEl.innerHTML = `<span class="celebrate-emoji">${praise.emoji}</span><span class="celebrate-text">${praise.text()}</span>`;
+  overlay.classList.add('show');
+
+  // Confetti for correct answers
+  if (isCorrect) {
+    for (let i = 0; i < 20; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.left = Math.random() * 100 + '%';
+      conf.style.top = '-10px';
+      conf.style.background = ['#ff6b6b','#4f6ef7','#2ecc71','#f1c40f','#9b59b6','#ff9ff3'][Math.floor(Math.random()*6)];
+      conf.style.animationDelay = Math.random() * 0.5 + 's';
+      conf.style.animationDuration = (1 + Math.random()) + 's';
+      overlay.appendChild(conf);
+    }
+  }
+
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    overlay.querySelectorAll('.confetti').forEach(c => c.remove());
+  }, isCorrect ? 1800 : 1200);
+
+  // Check for new badges
+  setTimeout(() => {
+    const newBadge = checkBadges();
+    if (newBadge) {
+      setTimeout(() => {
+        msgEl.innerHTML = `<span class="celebrate-emoji">${newBadge.icon}</span><span class="celebrate-text">🏆 新バッジ獲得！<br>${newBadge.name}</span>`;
+        overlay.classList.add('show');
+        for (let i = 0; i < 30; i++) {
+          const conf = document.createElement('div');
+          conf.className = 'confetti';
+          conf.style.left = Math.random() * 100 + '%';
+          conf.style.top = '-10px';
+          conf.style.background = ['#ffd700','#ff6b6b','#4f6ef7','#2ecc71','#f1c40f','#9b59b6'][Math.floor(Math.random()*6)];
+          conf.style.animationDelay = Math.random() * 0.8 + 's';
+          overlay.appendChild(conf);
+        }
+        setTimeout(() => {
+          overlay.classList.remove('show');
+          overlay.querySelectorAll('.confetti').forEach(c => c.remove());
+          renderBadges();
+        }, 2500);
+      }, 500);
+    }
+  }, isCorrect ? 2000 : 1400);
+}
+
+// ===== STREAK TRACKING =====
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (state.lastStudyDate === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  if (state.lastStudyDate === yesterday) {
+    state.streak++;
+  } else if (state.lastStudyDate !== today) {
+    state.streak = 1;
+  }
+  state.lastStudyDate = today;
+  saveState();
+}
+
+// ===== COUNTDOWN =====
+function updateCountdown() {
+  const now = new Date();
+  const diff = EXAM_DATE - now;
+  if (diff <= 0) { document.getElementById('countdown').innerHTML = '試験日です！'; return; }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('countdown').innerHTML = `
+    <div class="countdown-unit"><span class="countdown-val">${days}</span><span class="countdown-unit-label">日</span></div>
+    <div class="countdown-unit"><span class="countdown-val">${hours}</span><span class="countdown-unit-label">時間</span></div>
+    <div class="countdown-unit"><span class="countdown-val">${mins}</span><span class="countdown-unit-label">分</span></div>
+  `;
+  // Message
+  const months = Math.floor(days / 30);
+  let msg = '';
+  const n = getUserName();
+  if (days > 300) msg = `${n}、まだ${months}ヶ月以上ある。焦らず1日1科目でOK！`;
+  else if (days > 180) msg = `残り${months}ヶ月。${n}、全科目の概要を一通り終わらせよう！`;
+  else if (days > 90) msg = `残り${months}ヶ月！${n}、過去問演習に切り替える時期だよ！`;
+  else if (days > 30) msg = `ラストスパート！${n}、弱点科目の集中対策と模試！`;
+  else msg = `${n}、最終調整！新しいことは覚えず、復習に専念しよう。`;
+  document.getElementById('countdownMsg').textContent = msg;
+}
+
+// ===== RENDER DASHBOARD =====
+function renderDashboard() {
+  document.getElementById('statStreak').textContent = state.streak;
+  document.getElementById('statQuiz').textContent = state.quizCorrect;
+  const totalProgress = Math.round(SUBJECTS.reduce((s,sub) => s + sub.progress, 0) / SUBJECTS.length);
+  document.getElementById('statProgress').textContent = totalProgress + '%';
+
+  // Today's plan
+  const todayIdx = new Date().getDay();
+  const todaySubjects = [SUBJECTS[todayIdx % 19], SUBJECTS[(todayIdx + 7) % 19]];
+  let html = '';
+  todaySubjects.forEach(sub => {
+    html += `<div class="today-subject">${sub.icon} ${sub.name}</div>`;
+    const tasks = ['テキスト読み（30分）', 'キーポイント暗記（15分）', 'クイズ確認（10分）'];
+    tasks.forEach((t, i) => {
+      const done = state.todosDone.includes(sub.id + '-' + i);
+      html += `<div class="today-task ${done?'done':''}" onclick="toggleTodo(${sub.id},${i})">
+        <span class="task-check">${done?'✓':''}</span>${t}
+      </div>`;
+    });
+  });
+  document.getElementById('todayPlan').innerHTML = html;
+
+  // Weak areas
+  const weakSubs = SUBJECTS.filter(s => s.progress < 20).slice(0, 3);
+  let weakHtml = '';
+  weakSubs.forEach(s => {
+    weakHtml += `<div class="rec-card" onclick="openStudy(${s.id})">
+      <div class="rec-icon" style="background:${SUBJECT_GROUPS[s.group].bg}">${s.icon}</div>
+      <div class="rec-info"><div class="rec-title">${s.name}</div><div class="rec-desc">進捗 ${s.progress}% — タップして学習開始</div></div>
+      <span class="pill pill-orange">要対策</span>
+    </div>`;
+  });
+  document.getElementById('weakAreas').innerHTML = weakHtml || '<div class="empty-state"><div class="empty-icon">🎉</div><p>全科目が順調です！</p></div>';
+}
+
+// ===== RENDER SUBJECTS =====
+function renderSubjects() {
+  let html = '';
+  let lastGroup = -1;
+  SUBJECTS.forEach(sub => {
+    if (sub.group !== lastGroup) {
+      lastGroup = sub.group;
+      html += `<div class="group-header">${SUBJECT_GROUPS[sub.group].name} <span class="group-badge">${SUBJECTS.filter(s=>s.group===sub.group).length}科目</span></div>`;
+    }
+    html += `<div class="subject-card" onclick="openStudy(${sub.id})">
+      <div class="subject-icon" style="background:${SUBJECT_GROUPS[sub.group].bg}">${sub.icon}</div>
+      <div class="subject-info">
+        <div class="subject-name">${sub.name}</div>
+        <div class="subject-group">${sub.questions}問出題 ・ ${sub.desc.slice(0,30)}...</div>
+        <div class="subject-progress-bar"><div class="subject-progress-fill" style="width:${sub.progress}%;background:${SUBJECT_GROUPS[sub.group].color}"></div></div>
+      </div>
+      <div class="subject-pct" style="color:${SUBJECT_GROUPS[sub.group].color}">${sub.progress}%</div>
+    </div>`;
+  });
+  document.getElementById('subjectList').innerHTML = html;
+}
+
+// ===== STUDY SCREEN =====
+function openStudy(id) {
+  const sub = SUBJECTS.find(s => s.id === id);
+  if (!sub) return;
+  const grp = SUBJECT_GROUPS[sub.group];
+
+  let html = `
+    <div class="study-header">
+      <button class="study-back" onclick="showScreen('screenSubjects')">←</button>
+      <div>
+        <div class="study-title">${sub.icon} ${sub.name}</div>
+        <div style="font-size:12px;color:var(--text-dim)">${grp.name} ・ 出題${sub.questions}問</div>
+      </div>
+    </div>
+    <div class="study-card">
+      <h3>📋 科目概要</h3>
+      <p>${sub.desc}</p>
+    </div>
+    <div class="study-card">
+      <h3>🔑 必須キーポイント</h3>
+      ${sub.keyPoints.map((kp,i) => `<div class="key-point"><strong>Point ${i+1}:</strong> ${kp}</div>`).join('')}
+    </div>`;
+
+  // Quizzes
+  if (sub.quizzes.length > 0) {
+    sub.quizzes.forEach((quiz, qi) => {
+      html += `<div class="quiz-box" id="quiz-${id}-${qi}">
+        <div class="quiz-label">✏️ 確認問題 ${qi+1}</div>
+        <div class="quiz-q">${quiz.q}</div>
+        <div class="quiz-opts">
+          ${quiz.opts.map((opt, oi) => `
+            <button class="quiz-opt-btn" onclick="answerQuiz(${id},${qi},${oi})">
+              <span class="opt-num">${oi+1}</span>${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-explain" id="quizExp-${id}-${qi}">${quiz.explain}</div>
+      </div>`;
+    });
+  } else {
+    html += `<div class="study-card" style="text-align:center;color:var(--text-dim)">
+      <p>📝 この科目のクイズは準備中です。<br>AI講師に質問して練習しよう！</p>
+      <button onclick="openChat();sendChip('${sub.name}の過去問を1問出して')" style="margin-top:12px;padding:10px 20px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer">🤖 AIに問題を出してもらう</button>
+    </div>`;
+  }
+
+  document.getElementById('studyContent').innerHTML = html;
+  showScreen('screenStudy');
+}
+
+function answerQuiz(subId, quizIdx, optIdx) {
+  const sub = SUBJECTS.find(s => s.id === subId);
+  const quiz = sub.quizzes[quizIdx];
+  const container = document.getElementById(`quiz-${subId}-${quizIdx}`);
+  const btns = container.querySelectorAll('.quiz-opt-btn');
+
+  btns.forEach((btn, i) => {
+    btn.onclick = null;
+    if (i === quiz.ans) btn.classList.add('correct');
+    else if (i === optIdx && optIdx !== quiz.ans) btn.classList.add('wrong');
+  });
+
+  document.getElementById(`quizExp-${subId}-${quizIdx}`).classList.add('show');
+
+  const isCorrect = optIdx === quiz.ans;
+  state.totalQuizAttempts = (state.totalQuizAttempts || 0) + 1;
+
+  if (isCorrect) {
+    state.quizCorrect++;
+    sub.progress = Math.min(100, sub.progress + 15);
+  } else {
+    sub.progress = Math.min(100, sub.progress + 5);
+  }
+
+  // Track subject progress
+  if (!state.subjectProgress) state.subjectProgress = {};
+  state.subjectProgress[sub.id] = sub.progress;
+
+  // Update streak
+  updateStreak();
+
+  // Save and celebrate
+  saveState();
+  celebrate(isCorrect);
+  renderDashboard();
+}
+
+// ===== PLANNER =====
+function renderPlanner() {
+  // Week view
+  const now = new Date();
+  const dayOfWeek = now.getDay();
+  const dayNames = ['日','月','火','水','木','金','土'];
+  let weekHtml = '';
+  for (let i = -3; i <= 3; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() + i);
+    const isToday = i === 0;
+    const isDone = i < 0;
+    weekHtml += `<div class="planner-day ${isToday?'today':''} ${isDone?'done':''}">
+      <div class="day-label">${dayNames[d.getDay()]}</div>
+      <div class="day-num">${d.getDate()}</div>
+      <div class="day-dot"></div>
+    </div>`;
+  }
+  document.getElementById('plannerWeek').innerHTML = weekHtml;
+
+  // Recommendations
+  const examDays = Math.ceil((EXAM_DATE - now) / 86400000);
+  const phase = examDays > 240 ? 'foundation' : examDays > 120 ? 'practice' : examDays > 30 ? 'intensive' : 'final';
+  const phaseMap = {
+    foundation: { name: '基礎固め期', tasks: [
+      { icon: '📖', title: '1日1科目の概要学習', desc: '全19科目をまず一周する', time: '60分' },
+      { icon: '🔑', title: 'キーポイント暗記', desc: '各科目の重要語句を覚える', time: '30分' },
+      { icon: '🤖', title: 'AIコーチに質問', desc: 'わからない用語を即解決', time: '15分' },
+    ]},
+    practice: { name: '演習期', tasks: [
+      { icon: '✏️', title: '過去問演習（2科目分）', desc: '時間を計って実戦形式で', time: '90分' },
+      { icon: '📊', title: '間違えた問題の復習', desc: '解説を読んで理解する', time: '30分' },
+      { icon: '🧠', title: '弱点科目の重点学習', desc: 'AIの分析に基づく対策', time: '30分' },
+    ]},
+    intensive: { name: '追い込み期', tasks: [
+      { icon: '📝', title: '模擬試験（全科目通し）', desc: '本番と同じ時間配分で', time: '180分' },
+      { icon: '⚡', title: '頻出問題の反復', desc: '過去3年分の出題パターン', time: '60分' },
+      { icon: '✅', title: '全科目群0点チェック', desc: '全群で得点できるか確認', time: '30分' },
+    ]},
+    final: { name: '最終調整期', tasks: [
+      { icon: '🔄', title: '間違いノートの復習', desc: '新しいことは覚えない', time: '60分' },
+      { icon: '💤', title: '体調管理', desc: '睡眠と食事を最優先', time: '—' },
+      { icon: '📋', title: '持ち物・会場の確認', desc: '受験票・筆記用具・時計', time: '15分' },
+    ]},
+  };
+  const phaseInfo = phaseMap[phase];
+  let recHtml = `<div style="margin-bottom:12px"><span class="pill pill-blue">現在のフェーズ：${phaseInfo.name}</span></div>`;
+  phaseInfo.tasks.forEach(t => {
+    recHtml += `<div class="rec-card">
+      <div class="rec-icon" style="background:var(--primary-light)">${t.icon}</div>
+      <div class="rec-info"><div class="rec-title">${t.title}</div><div class="rec-desc">${t.desc}</div></div>
+      <span class="rec-time">${t.time}</span>
+    </div>`;
+  });
+  document.getElementById('recommendations').innerHTML = recHtml;
+
+  // Reverse schedule
+  const milestones = [
+    { date: '2026年4-6月', label: '基礎固め', desc: '全19科目の概要を一通り学習', icon: '📖', done: false },
+    { date: '2026年7-9月', label: '過去問演習', desc: '過去5年分を最低2周', icon: '✏️', done: false },
+    { date: '2026年10月', label: '受験申込', desc: '申込締切注意！書類準備', icon: '📋', done: false },
+    { date: '2026年10-12月', label: '弱点克服', desc: '模試→分析→弱点集中対策のサイクル', icon: '🎯', done: false },
+    { date: '2027年1月', label: '最終調整', desc: '全科目群の得点確認＋体調管理', icon: '💪', done: false },
+    { date: '2027年2月', label: '本番！', desc: '第39回社会福祉士国家試験', icon: '🏆', done: false },
+  ];
+  let schedHtml = '';
+  milestones.forEach((m, i) => {
+    const isNow = i === 0; // Simplified
+    schedHtml += `<div class="rec-card" style="${isNow?'border:2px solid var(--primary)':''}">
+      <div class="rec-icon" style="background:${isNow?'var(--primary-light)':'var(--bg)'}">${m.icon}</div>
+      <div class="rec-info">
+        <div class="rec-title">${m.label}</div>
+        <div class="rec-desc">${m.date} — ${m.desc}</div>
+      </div>
+      ${isNow ? '<span class="pill pill-blue">NOW</span>' : ''}
+    </div>`;
+  });
+  document.getElementById('reverseSchedule').innerHTML = schedHtml;
+}
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navBtn = document.querySelector(`.nav-item[data-screen="${id}"]`);
+  if (navBtn) navBtn.classList.add('active');
+  document.getElementById('appContent').scrollTop = 0;
+}
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const screen = btn.dataset.screen;
+    if (screen === 'screenChat') { openChat(); return; }
+    showScreen(screen);
+  });
+});
+
+// ===== TODO TOGGLE =====
+function toggleTodo(subId, taskIdx) {
+  const key = subId + '-' + taskIdx;
+  const idx = state.todosDone.indexOf(key);
+  if (idx > -1) state.todosDone.splice(idx, 1);
+  else state.todosDone.push(key);
+  renderDashboard();
+}
+
+// ===== CHAT =====
+let chatHistory = [];
+
+function openChat() {
+  document.getElementById('chatOverlay').classList.add('show');
+  document.getElementById('chatPanel').classList.add('show');
+  document.getElementById('chatFab').classList.add('hidden');
+}
+
+function closeChat() {
+  document.getElementById('chatOverlay').classList.remove('show');
+  document.getElementById('chatPanel').classList.remove('show');
+  document.getElementById('chatFab').classList.remove('hidden');
+}
+
+function addChatMsg(text, isUser) {
+  const div = document.createElement('div');
+  div.className = `chat-msg ${isUser ? 'user' : 'bot'}`;
+  div.innerHTML = text.replace(/\n/g, '<br>');
+  document.getElementById('chatMessages').appendChild(div);
+  document.getElementById('chatMessages').scrollTop = 999999;
+  return div;
+}
+
+function sendChip(text) {
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  addChatMsg(text, true);
+  chatHistory.push({ role: 'user', content: text });
+
+  const typingDiv = addChatMsg('考え中...', false);
+  typingDiv.classList.add('typing');
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `あなたは社会福祉士国家試験の合格をサポートする、超明るくてポジティブなAI講師です。名前は「合格コーチ」。
+
+ユーザーの名前は「${getUserName()}」です。必ず名前で呼んでください。褒められると伸びるタイプ・ノリと勢いで突破する性格です。
+
+以下のルールを守ってください：
+- とにかく褒める。小さな進歩でも大げさに褒める
+- 質問には正確かつ簡潔に回答する（スマホで読みやすい長さ）
+- 試験に出やすいポイントを優先的に教える
+- 暗記しやすいゴロ合わせや覚え方を積極的に提案する
+- 過去問を出す時は、選択肢4つ＋解説付き。正解したら全力で褒める
+- 絵文字を積極的に使う
+- 「無理」「難しい」より「大丈夫」「いける」のトーンで
+- 間違えても「惜しい！」「次はいける！」と前向きに
+- 1回の回答は300文字以内でコンパクトに
+- 回答は日本語で行う
+
+試験情報：
+- 全19科目、129問（1問1点）、五肢択一マークシート
+- 合格基準：総得点の60%前後 ＋ 6科目群全てで得点
+- 次回：第39回（2027年2月予定）
+- 必要学習時間目安：約300時間`,
+        messages: chatHistory.slice(-10),
+      })
+    });
+
+    const data = await response.json();
+    typingDiv.remove();
+
+    const reply = data.content?.map(c => c.text || '').join('') || 'すみません、うまく回答できませんでした。もう一度試してください。';
+    addChatMsg(reply, false);
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch (err) {
+    typingDiv.remove();
+    addChatMsg('通信エラーが発生しました。ネット接続を確認してもう一度お試しください。', false);
+  }
+}
+
+// ===== INIT =====
+function init() {
+  // Restore subject progress from state
+  if (state.subjectProgress) {
+    SUBJECTS.forEach(s => {
+      if (state.subjectProgress[s.id]) s.progress = state.subjectProgress[s.id];
+    });
+  }
+
+  // Personalize chat
+  const chatInit = document.getElementById('chatInitMsg');
+  if (chatInit) chatInit.innerHTML = `${getUserName()}〜！合格コーチだよ！📚✨<br><br>社会福祉士の試験、一緒に頑張ろう！なんでも聞いて！<br>クイズも出せるし、わからないことの解説もバッチリ💪`;
+
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+  renderMotivMessage();
+  renderDashboard();
+  renderSubjects();
+  renderPlanner();
+  renderBadges();
+}
+
+// Auto-init if returning user (onboarding already completed)
+if (state.userName) { init(); }
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
